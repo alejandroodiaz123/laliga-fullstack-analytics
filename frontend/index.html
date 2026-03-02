@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ LaLiga Analytics</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+        }
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: var(--primary);
+            color: white;
+            border-radius: 1rem;
+            font-weight: bold;
+        }
+        .card {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--muted-border-color);
+            border-radius: 0.5rem;
+        }
+        .result-W { color: #22c55e; font-weight: bold; }
+        .result-D { color: #f59e0b; font-weight: bold; }
+        .result-L { color: #ef4444; font-weight: bold; }
+        #loading { display: none; }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>⚽ LaLiga Analytics Dashboard</h1>
+            <p>Análisis de datos históricos de fútbol español</p>
+        </header>
+
+        <section>
+            <label for="equipoSelect">Selecciona un equipo:</label>
+            <select id="equipoSelect" onchange="cargarDatos()">
+                <option value="">-- Selecciona un equipo --</option>
+            </select>
+        </section>
+
+        <div id="loading" aria-busy="true">Cargando datos...</div>
+
+        <section id="estadisticas" style="display: none;">
+            <h2>📊 Estadísticas</h2>
+            <article>
+                <div class="grid">
+                    <div>
+                        <h3>Total Goles</h3>
+                        <span class="badge" id="totalGoles">0</span>
+                    </div>
+                    <div>
+                        <h3>Partidos</h3>
+                        <span class="badge" id="totalPartidos">0</span>
+                    </div>
+                    <div>
+                        <h3>Victorias</h3>
+                        <span class="badge" id="victorias">0</span>
+                    </div>
+                    <div>
+                        <h3>Promedio Goles</h3>
+                        <span class="badge" id="promedioGoles">0</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <section id="partidos" style="display: none;">
+            <h2>🏆 Últimos Partidos</h2>
+            <div id="partidosContainer"></div>
+        </section>
+
+        <footer>
+            <small>💡 Proyecto Full Stack - Python + FastAPI + Vanilla JS</small>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
